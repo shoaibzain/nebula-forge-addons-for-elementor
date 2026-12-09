@@ -60,6 +60,11 @@ final class Custom_Fonts
      */
     public static function allow_font_mimes(array $mimes): array
     {
+        // Only administrators may upload font files.
+        if (!current_user_can('manage_options')) {
+            return $mimes;
+        }
+
         $mimes['woff']  = 'font/woff';
         $mimes['woff2'] = 'font/woff2';
         $mimes['ttf']   = 'font/ttf';
@@ -80,6 +85,10 @@ final class Custom_Fonts
     public static function fix_font_upload($data, $file, $filename, $mimes, $real_mime = false): array
     {
         if (!empty($data['ext']) && !empty($data['type'])) {
+            return $data;
+        }
+
+        if (!current_user_can('manage_options')) {
             return $data;
         }
 
@@ -151,8 +160,8 @@ final class Custom_Fonts
             }
 
             foreach ($font['files'] as $variant) {
-                $weight = $variant['weight'] ?? '400';
-                $style  = $variant['style']  ?? 'normal';
+                $weight = self::sanitize_weight((string) ($variant['weight'] ?? '400'));
+                $style  = self::sanitize_style((string) ($variant['style'] ?? 'normal'));
                 $url    = $variant['url']    ?? '';
 
                 if (empty($url)) {
@@ -168,7 +177,7 @@ final class Custom_Fonts
 
                 $css .= sprintf(
                     "@font-face{font-family:'%s';src:url('%s') format('%s');font-weight:%s;font-style:%s;font-display:swap;}",
-                    esc_attr($font['family']),
+                    esc_attr(str_replace(["'", '"', '\\', '{', '}', ';', '<', '>'], '', $font['family'])),
                     esc_url($url),
                     $format,
                     esc_attr($weight),
@@ -196,6 +205,7 @@ final class Custom_Fonts
         }
 
         $family = isset($_POST['font_family']) ? sanitize_text_field(wp_unslash($_POST['font_family'])) : '';
+        $family = trim(str_replace(["'", '"', '\\', '{', '}', ';', '<', '>'], '', $family));
         if (empty($family)) {
             wp_send_json_error(['message' => esc_html__('Font family name is required.', 'nebula-forge-addons-for-elementor')]);
         }
@@ -206,10 +216,11 @@ final class Custom_Fonts
         if (is_array($raw_files)) {
             foreach ($raw_files as $file_data) {
                 $url    = isset($file_data['url']) ? esc_url_raw(wp_unslash($file_data['url'])) : '';
-                $weight = isset($file_data['weight']) ? sanitize_text_field(wp_unslash($file_data['weight'])) : '400';
-                $style  = isset($file_data['style']) ? sanitize_text_field(wp_unslash($file_data['style'])) : 'normal';
+                $weight = isset($file_data['weight']) ? self::sanitize_weight(sanitize_text_field(wp_unslash($file_data['weight']))) : '400';
+                $style  = isset($file_data['style']) ? self::sanitize_style(sanitize_text_field(wp_unslash($file_data['style']))) : 'normal';
+                $ext    = strtolower(pathinfo((string) wp_parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
 
-                if (!empty($url)) {
+                if (!empty($url) && in_array($ext, ['woff', 'woff2', 'ttf'], true)) {
                     $files[] = [
                         'url'    => $url,
                         'weight' => $weight,
@@ -267,6 +278,22 @@ final class Custom_Fonts
             'message' => esc_html__('Font deleted.', 'nebula-forge-addons-for-elementor'),
             'fonts'   => $fonts,
         ]);
+    }
+
+    /**
+     * Allow only valid CSS font-weight values.
+     */
+    private static function sanitize_weight(string $weight): string
+    {
+        return in_array($weight, ['100', '200', '300', '400', '500', '600', '700', '800', '900', 'normal', 'bold'], true) ? $weight : '400';
+    }
+
+    /**
+     * Allow only valid CSS font-style values.
+     */
+    private static function sanitize_style(string $style): string
+    {
+        return in_array($style, ['normal', 'italic', 'oblique'], true) ? $style : 'normal';
     }
 
     /**

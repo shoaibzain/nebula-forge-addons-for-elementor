@@ -68,6 +68,7 @@ final class Admin_Manager
     {
         add_action('admin_menu', [$this, 'register_menus']);
         add_action('admin_init', [$this, 'maybe_redirect_to_welcome']);
+        add_action('admin_post_nfa_export_submissions', [Submissions_Page::class, 'export_csv']);
         // Only invoke settings save handler when a settings POST is detected.
         add_action('admin_init', function () {
             $method = isset($_SERVER['REQUEST_METHOD']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'])) : '';

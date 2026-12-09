@@ -42,6 +42,78 @@ final class Submissions_Page
     }
 
     /**
+     * Stream all (optionally filtered) submissions as a CSV download.
+     *
+     * @since 1.0.0
+     */
+    public static function export_csv(): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('You do not have permission to access this page.', 'nebula-forge-addons-for-elementor'), 403);
+        }
+        check_admin_referer('nfa_export_submissions');
+
+        $filter_form = isset($_GET['form_name']) ? sanitize_text_field(wp_unslash($_GET['form_name'])) : '';
+        $args = [
+            'post_type'      => Form_Handler::POST_TYPE,
+            'post_status'    => 'publish',
+            'posts_per_page' => 5000,
+            'orderby'        => 'date',
+            'order'          => 'DESC',
+            'fields'         => 'ids',
+        ];
+        if ($filter_form !== '') {
+            $args['meta_query'] = [['key' => '_nfa_form_name', 'value' => $filter_form]]; // phpcs:ignore WordPress.DB.SlowDBQuery
+        }
+        $ids = get_posts($args);
+
+        $rows   = [];
+        $labels = [];
+        foreach ($ids as $id) {
+            $data = get_post_meta($id, '_nfa_form_data', true);
+            $row  = [
+                'ID'   => $id,
+                'Date' => get_the_date('Y-m-d H:i:s', $id),
+                'Form' => (string) get_post_meta($id, '_nfa_form_name', true),
+                'Page' => (string) get_post_meta($id, '_nfa_form_page', true),
+            ];
+            foreach ((array) $data as $field) {
+                $label = (string) ($field['label'] ?? '');
+                if ($label === '') {
+                    continue;
+                }
+                $labels[$label] = true;
+                $row[$label]    = (string) ($field['value'] ?? '');
+            }
+            $rows[] = $row;
+        }
+
+        $columns = array_merge(['ID', 'Date', 'Form', 'Page'], array_keys($labels));
+
+        nocache_headers();
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename=nebula-forge-submissions-' . gmdate('Y-m-d') . '.csv');
+
+        $out = fopen('php://output', 'w'); // phpcs:ignore WordPress.WP.AlternativeFunctions
+        fwrite($out, chr(0xEF) . chr(0xBB) . chr(0xBF)); // phpcs:ignore WordPress.WP.AlternativeFunctions -- UTF-8 BOM for Excel.
+        fputcsv($out, $columns, ',', '"', '');
+        foreach ($rows as $row) {
+            $line = [];
+            foreach ($columns as $col) {
+                $value = (string) ($row[$col] ?? '');
+                // Neutralise spreadsheet formula injection.
+                if ($value !== '' && in_array($value[0], ['=', '+', '-', '@', chr(9), chr(13)], true)) {
+                    $value = "'" . $value;
+                }
+                $line[] = $value;
+            }
+            fputcsv($out, $line, ',', '"', '');
+        }
+        fclose($out); // phpcs:ignore WordPress.WP.AlternativeFunctions
+        exit;
+    }
+
+    /**
      * Render submissions list.
      */
     private function render_list(): void
@@ -52,18 +124,24 @@ final class Submissions_Page
             if (wp_verify_nonce($nonce, 'nfa_submissions_action') && current_user_can('manage_options')) {
                 $ids = array_map('absint', (array) $_POST['nfa_delete_submission']);
                 foreach ($ids as $id) {
-                    wp_delete_post($id, true);
+                    // Only ever delete our own submission posts.
+                    if (get_post_type($id) === Form_Handler::POST_TYPE) {
+                        wp_delete_post($id, true);
+                    }
                 }
             }
         }
 
         // Handle bulk delete via checkboxes.
-        if (isset($_POST['nfa_bulk_action'], $_POST['nfa_sub_nonce']) && $_POST['nfa_bulk_action'] === 'delete') {
+        if (isset($_POST['nfa_bulk_action'], $_POST['nfa_sub_nonce']) && sanitize_key(wp_unslash($_POST['nfa_bulk_action'])) === 'delete') {
             $nonce = sanitize_text_field(wp_unslash($_POST['nfa_sub_nonce']));
             if (wp_verify_nonce($nonce, 'nfa_submissions_action') && current_user_can('manage_options')) {
                 $ids = isset($_POST['nfa_sub_ids']) ? array_map('absint', (array) $_POST['nfa_sub_ids']) : [];
                 foreach ($ids as $id) {
-                    wp_delete_post($id, true);
+                    // Only ever delete our own submission posts.
+                    if (get_post_type($id) === Form_Handler::POST_TYPE) {
+                        wp_delete_post($id, true);
+                    }
                 }
             }
         }
@@ -123,11 +201,15 @@ final class Submissions_Page
                         printf(
                             /* translators: %d: total submissions */
                             esc_html__('%d total submissions', 'nebula-forge-addons-for-elementor'),
-                            $query->found_posts
+                            absint($query->found_posts)
                         );
                         ?>
                     </p>
                 </div>
+                <a class="button button-secondary nf-export-csv" href="<?php echo esc_url(wp_nonce_url(add_query_arg(['action' => 'nfa_export_submissions', 'form_name' => $filter_form], admin_url('admin-post.php')), 'nfa_export_submissions')); ?>">
+                    <span class="dashicons dashicons-download" style="vertical-align:text-bottom"></span>
+                    <?php esc_html_e('Export CSV', 'nebula-forge-addons-for-elementor'); ?>
+                </a>
                 <div class="nf-header-stats nf-header-stats--compact">
                     <div class="nf-header-stat">
                         <span class="nf-header-stat__value"><?php echo esc_html($query->found_posts); ?></span>

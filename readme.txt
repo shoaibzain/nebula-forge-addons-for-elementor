@@ -1,23 +1,32 @@
 === Nebula Forge Addons for Elementor ===
 Contributors: shoaibzain
-Tags: elementor, elementor widgets, elementor addons, page builder, wordpress widgets
+Tags: elementor, elementor addons, elementor widgets, contact form, pricing table
 Requires at least: 6.2
-Tested up to: 6.9.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.9.6
+Stable tag: 1.0.0
 Requires Plugins: elementor
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-22 free Elementor widgets and 4 professional-grade extensions for heroes, pricing, FAQs, forms, and more. No Elementor Pro required.
+22 free Elementor widgets + 4 extensions: hero, pricing table, contact form, FAQ, testimonials, tabs, countdown. No Elementor Pro needed.
 
 == Description ==
 
-**Nebula Forge Addons for Elementor** is a free collection of 22 high-quality Elementor widgets and 4 professional-grade extensions. Build hero sections, feature grids, services showcases, pricing tables, testimonial sliders, FAQ accordions, stats counters, logo carousels, team sections, CTA banners, tabs, image comparisons, countdown timers, hamburger menus, advanced forms, and more without needing Elementor Pro.
+**Nebula Forge Addons for Elementor** gives the free Elementor page builder 22 polished, lightweight widgets and 4 powerful extensions — everything you need to build landing pages, business sites, portfolios and WooCommerce stores **without Elementor Pro**.
 
-The plugin also includes powerful extensions that work across Elementor elements: **Display Conditions** to show or hide content by user role, date, page type, browser, operating system, or device; **Custom Fonts** to upload your own font files for Elementor typography controls; **Widget Tooltips** for styled hover or click tooltips; and **Wrapper Links** to make any widget, section, column, or container fully clickable.
+Build a hero section, pricing table, contact form, FAQ accordion, testimonial slider, logo carousel, countdown timer, before/after image comparison, team section, tabs, mobile hamburger menu and more — all styled from the Elementor panel, all loaded only on pages that use them.
 
-It works with virtually any WordPress site, including landing pages, blog posts, portfolios, case studies, WooCommerce product pages, and marketing pages. Every widget ships with clean light-mode defaults and detailed style controls for typography, spacing, colors, borders, and hover effects.
+👉 [Try it live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shoaibzain/nebula-forge-addons-for-elementor/main/blueprint.json) — no install required.
+
+= Why Nebula Forge? =
+* **100% free, no upsells locked behind Pro.** Every widget and extension works with free Elementor.
+* **Fast by design.** CSS and JS are registered per widget and load only when that widget is on the page. Disable any widget you do not need.
+* **Secure.** Capability checks, nonces, server-side form settings, honeypot spam protection, rate limiting and escaped output everywhere.
+* **Free Elementor form builder.** 12 field types, AJAX submit, email notifications, submission storage in wp-admin and CSV export.
+* **Pro-style extensions for free:** Display Conditions, Custom Fonts, Widget Tooltips and Wrapper Links.
+* **Translation-ready & RTL friendly.** Ships with Arabic, Urdu, French and Spanish translations.
+* **Developer friendly.** Clean namespaced code, stable CSS class names and action hooks such as `nfa_form_submitted`.
 
 = Highlights =
 * Built specifically for the free Elementor plugin. No Elementor Pro required.
@@ -102,7 +111,13 @@ Go to **Nebula Forge > Custom Fonts** in wp-admin, enter a font family name, add
 Edit any Elementor element, go to the **Advanced** tab, and expand the **Display Conditions** section. Enable conditions and configure the rules.
 
 = How do I view form submissions? =
-Go to **Nebula Forge > Submissions** in wp-admin. You can filter by form name, view submission details, and bulk-delete entries.
+Go to **Nebula Forge > Submissions** in wp-admin. You can filter by form name, view submission details, bulk-delete entries and export everything to CSV.
+
+= Is the contact form protected from spam? =
+Yes. Every Advanced Form includes a hidden honeypot field, a security nonce and per-IP rate limiting. Delivery settings (recipient, subject) are read on the server, so the form cannot be abused to send email to other people.
+
+= Will updating break my existing pages? =
+No. Version 1.0.0 keeps every widget name, setting and CSS class name unchanged, so existing layouts and custom CSS keep working.
 
 = Will this slow down my site? =
 The plugin only registers assets for its widgets and loads them when those widgets are used.
@@ -117,19 +132,37 @@ Leaving a review on WordPress.org helps more users find the plugin.
 Use the Welcome screen checklist to build a quick demo page in Elementor. Start with a Hero CTA, add a Feature List, then layer in Testimonials, a Pricing Table, and an FAQ.
 
 == Screenshots ==
-1. Welcome screen with setup checklist and tabs.
-2. Widget settings with enable/disable toggles and tooltips.
-3. Hero CTA widget example.
-4. Feature List widget example.
-5. Spotlight Card widget example.
-6. Stats Grid widget example.
-7. Pricing Table widget example.
-8. Testimonials Grid widget example.
-9. Logo Grid widget example.
-10. FAQ Accordion widget example.
-11. Steps Timeline widget example.
+1. Nebula Forge dashboard with setup steps, release notes and widget overview.
+2. Settings screen: enable or disable each widget and extension to keep pages lightweight.
+3. Services Showcase widget with hover-driven image swapping for agencies and studios.
+4. Hero Section widget with kicker, headline, description and call-to-action button.
+5. Showcase Carousel widget with badges, tags and autoplay, ideal for real estate listings.
+6. Areas Grid widget with a featured first card for locations or categories.
+7. Reviews Showcase (testimonials) widget with names, roles and star ratings.
+8. Stats Counter widget for KPIs, ratings and achievements.
+9. FAQ Section accordion widget for support and pricing pages.
+10. Advanced Form widget: free Elementor contact form with AJAX submit and spam protection.
+11. Form Submissions screen with filters, entry details and CSV export.
+12. CTA Banner widget with gradient background and two buttons.
+13. Image Comparison before/after slider widget.
+14. Content Spotlight card for case studies and featured content.
+15. Numbered Cards widget in grid, steps or carousel layout.
+16. Countdown Timer widget for launches and sales.
 
 == Changelog ==
+= 1.0.0 =
+* Security: Advanced Form now loads email recipient, subject and actions from the saved widget settings on the server instead of trusting browser data (prevents the form endpoint from being abused to send email).
+* Security: Mail header-injection hardening for subject, from-name and reply-to.
+* Security: Submissions bulk delete can only remove form submission entries.
+* Security: Custom font uploads restricted to administrators; font family, weight and style values are validated before being printed as CSS.
+* Fix: Advanced Form email notifications are sent again (recipient was missing from the frontend request).
+* New: Honeypot anti-spam field on every Advanced Form (invisible to visitors).
+* New: Export form submissions to CSV (respects the form filter, Excel-friendly, formula-injection safe).
+* New: `nfa_form_submitted` action hook for developers (CRM, Slack, webhook integrations).
+* Compatibility: Tested with WordPress 7.2, PHP 8.3 and the latest Elementor.
+* Improvement: Server-side length limits on submitted form values.
+* Housekeeping: Removed unused stale minified assets; refreshed readme and screenshots.
+
 = 0.9.6 =
 * Fixed frontend asset loading to use the current non-minified CSS and JS files, ensuring the latest styles and scripts are applied reliably after updates.
 * Added the 0.9.5 release summary to the plugin welcome screen inside wp-admin.
@@ -286,6 +319,9 @@ Use the Welcome screen checklist to build a quick demo page in Elementor. Start 
 * Initial release with four widgets: Hero CTA, Feature List, Spotlight Card, Stats Grid.
 
 == Upgrade Notice ==
+= 1.0.0 =
+Important security update for the Advanced Form widget plus CSV export and honeypot spam protection. All existing widgets, CSS classes and settings are unchanged — safe to update.
+
 = 0.9.4 =
 Security hardening: email exposure fix, IP spoofing fix, DOM hiding for Display Conditions, and clean uninstall. Update recommended.
 

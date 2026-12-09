@@ -502,6 +502,21 @@ class Advanced_Form_Widget extends Widget_Base
         $this->end_controls_section();
     }
 
+    /**
+     * Resolve the ID of the Elementor document currently being rendered.
+     */
+    private function get_document_id(): int
+    {
+        if (class_exists('\Elementor\Plugin') && isset(\Elementor\Plugin::$instance->documents)) {
+            $document = \Elementor\Plugin::$instance->documents->get_current();
+            if ($document) {
+                return (int) $document->get_main_id();
+            }
+        }
+
+        return (int) get_the_ID();
+    }
+
     /* ───────────────── Render ───────────────── */
 
     protected function render(): void
@@ -523,12 +538,18 @@ class Advanced_Form_Widget extends Widget_Base
             'actionRedirect' => ($s['action_redirect'] ?? '') === 'yes',
             'redirectUrl'    => $s['redirect_url']['url'] ?? '',
             'nonce'          => wp_create_nonce('nfa_form_submit'),
+            'postId'         => $this->get_document_id(),
+            'widgetId'       => $this->get_id(),
             'ajaxUrl'        => admin_url('admin-ajax.php'),
         ];
         ?>
         <div class="nfa-form" id="<?php echo esc_attr($uid); ?>"
              data-nfa-form='<?php echo esc_attr(wp_json_encode($data)); ?>'>
             <form class="nfa-form__el" novalidate>
+                <div class="nfa-form__hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                    <label for="<?php echo esc_attr($uid); ?>-hp"><?php esc_html_e('Leave this field empty', 'nebula-forge-addons-for-elementor'); ?></label>
+                    <input type="text" id="<?php echo esc_attr($uid); ?>-hp" name="nfa_hp" tabindex="-1" autocomplete="off" value="">
+                </div>
                 <div class="nfa-form__fields">
                     <?php foreach ($fields as $index => $field) :
                         $type        = $field['field_type'];

@@ -160,25 +160,29 @@ final class Welcome_Page
             <div class="nf-card">
                 <h2 class="nf-card__title">
                     <span class="dashicons dashicons-megaphone"></span>
-                    <?php esc_html_e('What\'s New in 0.9.5', 'nebula-forge-addons-for-elementor'); ?>
+                    <?php esc_html_e('What\'s New in 1.0.0', 'nebula-forge-addons-for-elementor'); ?>
                 </h2>
-                <p><?php esc_html_e('This release adds the new Services Showcase widget plus better style controls and more reliable frontend asset updates.', 'nebula-forge-addons-for-elementor'); ?></p>
+                <p><?php esc_html_e('A security and reliability release for the Advanced Form, plus CSV export. Existing widgets, settings and CSS classes are unchanged.', 'nebula-forge-addons-for-elementor'); ?></p>
                 <ul class="nf-status-list">
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('New Services Showcase widget with hover-driven image swapping.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('Security: form email settings are now read on the server, so the form cannot be abused to send spam.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('New style controls for box padding, content offsets, and top icon options.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('New: invisible honeypot anti-spam field on every Advanced Form.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('Title rendering now supports intentional line breaks with br tags.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('New: export form submissions to CSV from the Submissions screen.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('Improved CSS and JS cache-busting so updates appear faster.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('Fixed: Advanced Form email notifications are delivered again.', 'nebula-forge-addons-for-elementor'); ?></span>
+                    </li>
+                    <li>
+                        <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('Tested with WordPress 7.2, PHP 8.3 and the latest Elementor.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                 </ul>
             </div>

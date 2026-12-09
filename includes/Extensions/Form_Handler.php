@@ -90,14 +90,34 @@ final class Form_Handler
 
         set_transient($rate_key, $rate + 1, 60);
 
-        // Gather settings from POST.
-        $form_name     = sanitize_text_field(wp_unslash($_POST['form_name'] ?? 'Form'));
-        $action_save   = !empty($_POST['action_save']);
-        $action_email  = !empty($_POST['action_email']);
-        $email_to      = sanitize_email(wp_unslash($_POST['email_to'] ?? ''));
-        $email_subject = sanitize_text_field(wp_unslash($_POST['email_subject'] ?? ''));
-        $email_from    = sanitize_text_field(wp_unslash($_POST['email_from_name'] ?? get_option('blogname')));
-        $reply_to_key  = sanitize_text_field(wp_unslash($_POST['email_reply_to'] ?? ''));
+        // Honeypot: bots fill hidden fields, humans do not.
+        if (!empty($_POST['nfa_hp'])) {
+            wp_send_json_success(['message' => __('Submission received.', 'nebula-forge-addons-for-elementor'), 'id' => 0]);
+        }
+
+        // SECURITY: never trust delivery settings sent by the browser. Load the
+        // widget settings from the saved Elementor document instead, so the
+        // endpoint cannot be abused as an open mail relay.
+        $doc_id    = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+        $widget_id = isset($_POST['widget_id']) ? sanitize_key(wp_unslash($_POST['widget_id'])) : '';
+        $settings  = self::get_widget_settings($doc_id, $widget_id);
+
+        if (null === $settings) {
+            wp_send_json_error(['message' => __('This form is no longer available. Please refresh the page.', 'nebula-forge-addons-for-elementor')], 400);
+        }
+
+        $form_name     = sanitize_text_field((string) ($settings['form_name'] ?? 'Form'));
+        $action_save   = ($settings['action_save'] ?? '') === 'yes';
+        $action_email  = ($settings['action_email'] ?? '') === 'yes';
+        $email_to      = self::sanitize_email_list((string) ($settings['email_to'] ?? ''));
+        $email_subject = sanitize_text_field((string) ($settings['email_subject'] ?? ''));
+        $email_from    = self::strip_header_chars(sanitize_text_field((string) ($settings['email_from_name'] ?? get_option('blogname'))));
+        $reply_to_key  = sanitize_text_field((string) ($settings['email_reply_to'] ?? ''));
+
+        if ($email_subject === '') {
+            /* translators: %s: form name */
+            $email_subject = sprintf(__('New Form Submission: %s', 'nebula-forge-addons-for-elementor'), '{form_name}');
+        }
 
         // Parse form fields.
         $raw_fields = isset($_POST['fields']) ? wp_unslash($_POST['fields']) : '[]';
@@ -111,15 +131,21 @@ final class Form_Handler
         $sanitized = [];
         $reply_to_email = '';
 
+        $fields = array_slice($fields, 0, 50);
+
         foreach ($fields as $field) {
-            $label = sanitize_text_field($field['label'] ?? '');
+            if (!is_array($field)) {
+                continue;
+            }
+            $label = mb_substr(sanitize_text_field((string) ($field['label'] ?? '')), 0, 200);
             $value = '';
 
             if (is_array($field['value'] ?? null)) {
-                $value = implode(', ', array_map('sanitize_text_field', $field['value']));
+                $value = implode(', ', array_map('sanitize_text_field', array_map('strval', array_filter($field['value'], 'is_scalar'))));
             } else {
-                $value = sanitize_textarea_field($field['value'] ?? '');
+                $value = sanitize_textarea_field(is_scalar($field['value'] ?? '') ? (string) ($field['value'] ?? '') : '');
             }
+            $value = mb_substr($value, 0, 5000);
 
             $sanitized[] = [
                 'label' => $label,
@@ -153,7 +179,7 @@ final class Form_Handler
 
         // Send email.
         if ($action_email && $email_to) {
-            $subject = str_replace('{form_name}', $form_name, $email_subject);
+            $subject = self::strip_header_chars(str_replace('{form_name}', $form_name, $email_subject));
 
             $body = sprintf(
                 /* translators: %s: form name */
@@ -174,7 +200,7 @@ final class Form_Handler
 
             $headers = ['Content-Type: text/plain; charset=UTF-8'];
             if ($email_from) {
-                $headers[] = 'From: ' . $email_from . ' <' . get_option('admin_email') . '>';
+                $headers[] = 'From: ' . $email_from . ' <' . sanitize_email(get_option('admin_email')) . '>';
             }
             if ($reply_to_email) {
                 $headers[] = 'Reply-To: ' . $reply_to_email;
@@ -183,10 +209,94 @@ final class Form_Handler
             wp_mail($email_to, $subject, $body, $headers);
         }
 
+        /**
+         * Fires after a Nebula Forge form submission has been processed.
+         *
+         * @since 1.0.0
+         * @param array  $sanitized Sanitized field label/value pairs.
+         * @param string $form_name Form name.
+         * @param int    $post_id   Stored submission ID (0 when not stored).
+         */
+        do_action('nfa_form_submitted', $sanitized, $form_name, $post_id);
+
         wp_send_json_success([
             'message' => __('Submission received.', 'nebula-forge-addons-for-elementor'),
             'id'      => $post_id,
         ]);
+    }
+
+    /**
+     * Load the saved settings (defaults merged) of an Advanced Form widget.
+     *
+     * @return array|null Settings, or null when the widget cannot be found.
+     */
+    private static function get_widget_settings(int $doc_id, string $widget_id): ?array
+    {
+        if (!$doc_id || $widget_id === '' || !class_exists('\\Elementor\\Plugin')) {
+            return null;
+        }
+
+        $post = get_post($doc_id);
+        if (!$post || ($post->post_status !== 'publish' && !current_user_can('edit_post', $doc_id))) {
+            return null;
+        }
+
+        $document = \Elementor\Plugin::$instance->documents->get($doc_id);
+        if (!$document) {
+            return null;
+        }
+
+        $data = self::find_element((array) $document->get_elements_data(), $widget_id);
+        if (!$data || ($data['widgetType'] ?? '') !== 'nfa-advanced-form') {
+            return null;
+        }
+
+        $element = \Elementor\Plugin::$instance->elements_manager->create_element_instance($data);
+        if (!$element) {
+            return null;
+        }
+
+        $settings = $element->get_settings_for_display();
+        return is_array($settings) ? $settings : null;
+    }
+
+    /**
+     * Recursively locate an element by ID in Elementor data.
+     */
+    private static function find_element(array $elements, string $id): ?array
+    {
+        foreach ($elements as $element) {
+            if (!is_array($element)) {
+                continue;
+            }
+            if (($element['id'] ?? '') === $id) {
+                return $element;
+            }
+            if (!empty($element['elements']) && is_array($element['elements'])) {
+                $found = self::find_element($element['elements'], $id);
+                if ($found) {
+                    return $found;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Sanitize a comma-separated list of email addresses.
+     */
+    private static function sanitize_email_list(string $list): string
+    {
+        $emails = array_filter(array_map('sanitize_email', array_map('trim', explode(',', $list))), 'is_email');
+        return implode(',', array_slice(array_unique($emails), 0, 10));
+    }
+
+    /**
+     * Remove characters that could be used for mail header injection.
+     */
+    private static function strip_header_chars(string $value): string
+    {
+        return trim(str_replace(["\r", "\n", "%0a", "%0d", '<', '>'], '', $value));
     }
 
     /**
