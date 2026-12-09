@@ -23,6 +23,8 @@ use NebulaForgeAddon\Extensions\Display_Conditions;
 use NebulaForgeAddon\Extensions\Tooltip_Extension;
 use NebulaForgeAddon\Extensions\Wrapper_Link;
 use NebulaForgeAddon\Extensions\Form_Handler;
+use NebulaForgeAddon\Extensions\Ai_Assistant;
+use NebulaForgeAddon\Extensions\Mcp_Abilities;
 
 /**
  * Class Plugin
@@ -127,6 +129,8 @@ final class Plugin
         // this is not required and is discouraged. Keeping translations in the
         // `languages` folder is recommended.
 
+        $this->maybe_upgrade();
+
         // Check requirements.
         if (!$this->passes_requirements('bootstrap')) {
             add_action('admin_notices', [$this, 'render_requirements_notice']);
@@ -139,6 +143,32 @@ final class Plugin
         }
 
         add_action('elementor/loaded', [$this, 'on_elementor_loaded']);
+    }
+
+    /**
+     * One-time upgrade steps. Sites that saved their widget or extension
+     * toggles before 1.1.0 get the new widgets and features switched on,
+     * while every existing choice is kept.
+     */
+    private function maybe_upgrade(): void
+    {
+        $stored = (string) get_option('nebula_forge_addon_db_version', '');
+        if ($stored !== '' && version_compare($stored, '1.1.0', '>=')) {
+            return;
+        }
+
+        $new_widgets = ['ai_chat', 'animated_headline', 'marquee', 'comparison_table'];
+        $widgets = get_option(Admin_Manager::OPTION_WIDGETS, null);
+        if (is_array($widgets)) {
+            update_option(Admin_Manager::OPTION_WIDGETS, array_values(array_unique(array_merge($widgets, $new_widgets))));
+        }
+
+        $extensions = get_option(Admin_Manager::OPTION_EXTENSIONS, null);
+        if (is_array($extensions)) {
+            update_option(Admin_Manager::OPTION_EXTENSIONS, array_values(array_unique(array_merge($extensions, ['ai_assistant', 'mcp_abilities']))));
+        }
+
+        update_option('nebula_forge_addon_db_version', NEBULA_FORGE_ADDON_VERSION);
     }
 
     /**
@@ -185,6 +215,13 @@ final class Plugin
         }
         if (in_array('wrapper_link', $enabled, true)) {
             Wrapper_Link::init();
+        }
+
+        if (in_array('ai_assistant', $enabled, true)) {
+            Ai_Assistant::init();
+        }
+        if (in_array('mcp_abilities', $enabled, true)) {
+            Mcp_Abilities::init();
         }
 
         // Form handler is always active (not a toggle-able extension).
@@ -290,6 +327,13 @@ final class Plugin
             [],
             $this->get_asset_version($asset_path)
         );
+
+        \wp_register_style(
+            'nebula-forge-modern',
+            NEBULA_FORGE_ADDON_URL . 'assets/css/modern-widgets.css',
+            [],
+            $this->get_asset_version(NEBULA_FORGE_ADDON_PATH . 'assets/css/modern-widgets.css')
+        );
     }
 
     /**
@@ -309,6 +353,14 @@ final class Plugin
             NEBULA_FORGE_ADDON_URL . 'assets/js/frontend.js',
             ['elementor-frontend', 'jquery'],
             $this->get_asset_version($asset_path),
+            true
+        );
+
+        \wp_register_script(
+            'nebula-forge-modern',
+            NEBULA_FORGE_ADDON_URL . 'assets/js/modern-widgets.js',
+            [],
+            $this->get_asset_version(NEBULA_FORGE_ADDON_PATH . 'assets/js/modern-widgets.js'),
             true
         );
     }

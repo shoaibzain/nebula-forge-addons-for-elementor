@@ -49,6 +49,12 @@ final class Ui_Helper
                 'desc'  => esc_html__('Form entries & data', 'nebula-forge-addons-for-elementor'),
                 'pro'   => true,
             ],
+            Admin_Manager::MENU_SLUG_AI => [
+                'label' => esc_html__('AI & MCP', 'nebula-forge-addons-for-elementor'),
+                'icon'  => 'dashicons-format-chat',
+                'desc'  => esc_html__('Chat assistant & AI tools', 'nebula-forge-addons-for-elementor'),
+                'pro'   => true,
+            ],
             Admin_Manager::MENU_SLUG_CHANGELOG => [
                 'label' => esc_html__('Changelog', 'nebula-forge-addons-for-elementor'),
                 'icon'  => 'dashicons-backup',

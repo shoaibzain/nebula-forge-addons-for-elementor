@@ -1,23 +1,30 @@
 === Nebula Forge Addons for Elementor ===
 Contributors: shoaibzain
-Tags: elementor, elementor addons, elementor widgets, contact form, pricing table
+Tags: elementor, elementor addons, ai chatbot, mcp, contact form
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 Requires Plugins: elementor
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-22 free Elementor widgets + 4 extensions: hero, pricing table, contact form, FAQ, testimonials, tabs, countdown. No Elementor Pro needed.
+26 free Elementor widgets, an AI chatbot, AI lead insights and MCP abilities. Hero, pricing, contact form, FAQ, tabs and more. No Pro needed.
 
 == Description ==
 
-**Nebula Forge Addons for Elementor** gives the free Elementor page builder 22 polished, lightweight widgets and 4 powerful extensions — everything you need to build landing pages, business sites, portfolios and WooCommerce stores **without Elementor Pro**.
+**Nebula Forge Addons for Elementor** gives the free Elementor page builder 26 polished, lightweight widgets, an AI chat assistant and 6 powerful extensions — everything you need to build landing pages, business sites, portfolios and WooCommerce stores **without Elementor Pro**.
 
 Build a hero section, pricing table, contact form, FAQ accordion, testimonial slider, logo carousel, countdown timer, before/after image comparison, team section, tabs, mobile hamburger menu and more — all styled from the Elementor panel, all loaded only on pages that use them.
 
 👉 [Try it live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shoaibzain/nebula-forge-addons-for-elementor/main/blueprint.json) — no install required.
+
+= New in 1.1: AI that works for your business =
+* **AI Chat Assistant widget.** A chat window or floating bubble that answers visitor questions 24/7 from your own pages and the business facts you provide: opening hours, prices, delivery areas, policies. It links to the right page and says so when it does not know, instead of making things up.
+* **AI Lead Insights.** Every new form submission gets a one-line summary, intent (sales, support, partnership, job, spam…), a priority and a ready-to-edit reply, so you answer the hottest leads first.
+* **MCP abilities for Claude, ChatGPT and Cursor.** Connect your site through the official WordPress MCP Adapter and ask your AI assistant "Which leads came in this week and which are urgent?". Admins only, nothing can be deleted.
+* **Bring your own AI.** Uses the AI provider you connect in WordPress 7.0+ under Settings > Connectors (Anthropic Claude, OpenAI or Google). Nebula Forge never stores API keys.
+* **Three more new widgets:** Animated Headline, Marquee Ticker and Comparison Table.
 
 = Why Nebula Forge? =
 * **100% free, no upsells locked behind Pro.** Every widget and extension works with free Elementor.
@@ -30,7 +37,7 @@ Build a hero section, pricing table, contact form, FAQ accordion, testimonial sl
 
 = Highlights =
 * Built specifically for the free Elementor plugin. No Elementor Pro required.
-* 22 professional widgets for hero sections, feature grids, services showcases, spotlight cards, stats counters, pricing tables, testimonials, FAQs, logo displays, process layouts, teams, CTAs, tabs, comparisons, countdowns, menus, and forms.
+* 26 professional widgets for hero sections, feature grids, services showcases, spotlight cards, stats counters, pricing tables, testimonials, FAQs, logo displays, process layouts, teams, CTAs, tabs, comparisons, countdowns, menus, and forms.
 * 4 pro extensions: Display Conditions, Custom Fonts, Widget Tooltips, and Wrapper Links.
 * Detailed controls for typography, spacing, colors, borders, and hover states.
 * Lightweight assets that only load when the widgets are used.
@@ -64,12 +71,26 @@ Nebula Forge Addons for Elementor delivers a curated set of professional widgets
 * Advanced Form — drag-and-drop form builder with 12 field types, AJAX submission, email notifications, database storage, and redirect actions.
 * Numbered Cards — flexible numbered content cards with grid, steps, and carousel presentation modes.
 * Video Testimonials — video-based testimonial cards with grid or carousel layouts, lightbox/inline playback, and rating support.
+* AI Chat Assistant — inline chat window or floating bubble that answers visitor questions from your own content, with suggested questions and a rate limit.
+* Animated Headline — typing, sliding or fading words, or a marker highlight and hand-drawn underline. The full sentence stays readable for Google and screen readers.
+* Marquee Ticker — endless scrolling strip of offers, trust points or client logos. Pure CSS, pauses on hover, respects reduced motion.
+* Comparison Table — "us vs. them" or plan comparison with ticks, crosses, a highlighted column, a badge and a button. Scrolls sideways on small phones.
 
 = Pro Extensions =
 * Display Conditions — show or hide any Elementor element based on login status, user role, date range, day of week, page type, browser, or operating system.
 * Custom Fonts — upload custom font files (WOFF2, WOFF, TTF) with multiple variants and use them in Elementor typography controls.
 * Widget Tooltip — add fully styled hover or click tooltips to any widget with position, arrow, animation, and color controls.
 * Wrapper Link — make any widget, column, section, or container fully clickable with external and nofollow link options.
+* AI Assistant & Lead Insights — powers the AI Chat Assistant widget and adds AI summaries and priorities to form submissions (WordPress 7.0+ with an AI provider connected).
+* MCP Abilities — registers five abilities with the WordPress Abilities API so AI tools can list, read, analyze and mark form leads through the MCP Adapter (WordPress 6.9+).
+
+= External services =
+The AI features are optional and only run after a site administrator connects an AI provider in WordPress (Settings > Connectors, WordPress 7.0+). Nebula Forge sends requests through the WordPress AI Client to the provider the administrator chose:
+
+* **AI Chat Assistant:** the visitor's question, the last few messages of the conversation, the business information entered under Nebula Forge > AI & MCP and short excerpts of matching published pages are sent each time a visitor sends a message.
+* **AI Lead Insights:** the fields of a new form submission are sent once, in the background, to create the summary and priority. Turn this off under Nebula Forge > AI & MCP.
+
+Data is handled under the terms and privacy policy of the provider you connect, for example Anthropic ([terms](https://www.anthropic.com/legal/commercial-terms), [privacy](https://www.anthropic.com/legal/privacy)), OpenAI ([terms](https://openai.com/policies/terms-of-use), [privacy](https://openai.com/policies/privacy-policy)) or Google ([terms](https://ai.google.dev/gemini-api/terms), [privacy](https://policies.google.com/privacy)). No data is sent when no provider is connected or when the AI Assistant extension is turned off. Mention the chat assistant in your own privacy policy.
 
 = Great for =
 * Landing pages and product launches
@@ -89,6 +110,18 @@ Nebula Forge Addons for Elementor delivers a curated set of professional widgets
 3. Ensure **Elementor** is active. Open the Elementor editor and look for the **Nebula Forge** category to find the widgets.
 
 == Frequently Asked Questions ==
+= How do I set up the AI Chat Assistant? =
+Use WordPress 7.0 or newer. Connect an AI provider under Settings > Connectors, add your business facts under Nebula Forge > AI & MCP, then drag the AI Chat Assistant widget onto any page (inline) or into your footer template (floating bubble). Without a provider the widget shows your offline message instead, so nothing breaks.
+
+= Will the AI make things up about my business? =
+The assistant is told to answer only from the information you enter and your published pages, to link to the page it used and to say it is not sure otherwise. Keep your business information up to date and check the answers it gives to common questions.
+
+= How much will the AI cost? =
+You pay your AI provider directly for what you use. Each visitor can send a limited number of messages per hour (20 by default, adjustable), which keeps costs predictable and stops abuse.
+
+= How do I connect Claude, ChatGPT or Cursor through MCP? =
+Install the official MCP Adapter plugin, create an Application Password for an administrator and add your site as an MCP server in your AI app. The five Nebula Forge abilities (list, get, analyze and mark submissions, list widgets) appear automatically. Every ability requires an administrator account.
+
 = Does this require Elementor Pro? =
 No. These widgets work with the free Elementor plugin.
 
@@ -150,6 +183,18 @@ Use the Welcome screen checklist to build a quick demo page in Elementor. Start 
 16. Countdown Timer widget for launches and sales.
 
 == Changelog ==
+= 1.1.0 =
+* New: AI Chat Assistant widget — inline or floating chat that answers visitors from your pages and business information, with suggested questions, offline message and per-visitor rate limit.
+* New: AI Lead Insights — summary, intent, priority and a suggested reply for every form submission, shown in the Submissions list and detail view, with an "Analyze with AI" button.
+* New: MCP abilities (WordPress Abilities API) — list, read, analyze and mark form submissions, and list widgets, from Claude, ChatGPT or Cursor through the MCP Adapter. Administrators only.
+* New: Animated Headline widget with typing, slide, fade, marker highlight and hand-drawn underline effects.
+* New: Marquee Ticker widget for announcement strips and logo walls.
+* New: Comparison Table widget with highlighted column, badge and button.
+* New: Nebula Forge > AI & MCP screen with connection status, business knowledge and settings.
+* New: `nfa_submission_saved` action and `nfa_ai_chat_system_instruction` filter for developers.
+* Sites that saved widget settings before 1.1.0 get the new widgets and extensions switched on automatically; every existing choice is kept.
+* AI features use the WordPress AI Client (WordPress 7.0+). Everything else still works from WordPress 6.2.
+
 = 1.0.1 =
 * Fix: Showcase Carousel navigation arrows were invisible on light backgrounds (white icon on white). The default arrow color is now dark; custom colors you set are kept.
 * Verified in the Elementor editor with WordPress 7.2 and Elementor 4.4.
@@ -323,6 +368,9 @@ Use the Welcome screen checklist to build a quick demo page in Elementor. Start 
 * Initial release with four widgets: Hero CTA, Feature List, Spotlight Card, Stats Grid.
 
 == Upgrade Notice ==
+= 1.1.0 =
+Adds an AI Chat Assistant, AI lead insights, MCP abilities and three new widgets. Existing pages and settings are unchanged.
+
 = 1.0.1 =
 Fixes invisible Showcase Carousel arrows. Safe update.
 

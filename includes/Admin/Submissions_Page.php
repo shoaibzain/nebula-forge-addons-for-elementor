@@ -12,6 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use NebulaForgeAddon\Extensions\Ai_Assistant;
 use NebulaForgeAddon\Extensions\Form_Handler;
 
 /**
@@ -279,7 +280,15 @@ final class Submissions_Page
                                 <tr class="<?php echo $status === 'unread' ? 'nfa-sub-row--unread' : ''; ?>">
                                     <td><input type="checkbox" name="nfa_sub_ids[]" value="<?php echo esc_attr($post_id); ?>"></td>
                                     <td><strong><?php echo esc_html($form_nm); ?></strong></td>
-                                    <td><?php echo wp_kses_post($summary); ?></td>
+                                    <td>
+                                        <?php $insight = Ai_Assistant::get_insight($post_id); ?>
+                                        <?php if ($insight) : ?>
+                                            <span class="nfa-ai-chip nfa-ai-chip--<?php echo esc_attr($insight['priority']); ?>"><?php echo esc_html(self::priority_label($insight['priority'])); ?></span>
+                                            <?php echo esc_html($insight['summary']); ?>
+                                        <?php else : ?>
+                                            <?php echo wp_kses_post($summary); ?>
+                                        <?php endif; ?>
+                                    </td>
                                     <td><?php echo esc_html(get_the_date('M j, Y g:i a')); ?></td>
                                     <td>
                                         <?php if ($status === 'unread') : ?>
@@ -412,6 +421,8 @@ final class Submissions_Page
                     <?php endif; ?>
                 </div>
 
+                <?php $this->render_insight($post_id); ?>
+
                 <div class="nf-submission-detail" style="margin-top:18px;">
                     <h2 class="nf-card__title">
                         <span class="dashicons dashicons-info-outline"></span>
@@ -453,6 +464,66 @@ final class Submissions_Page
                     <a href="<?php echo esc_url($back_url); ?>" class="nf-button nf-button--outline">&larr; <?php esc_html_e('Back to Submissions', 'nebula-forge-addons-for-elementor'); ?></a>
                 </div>
             </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * Human label for an AI priority.
+     */
+    private static function priority_label(string $priority): string
+    {
+        $labels = [
+            'high'   => __('High priority', 'nebula-forge-addons-for-elementor'),
+            'medium' => __('Medium', 'nebula-forge-addons-for-elementor'),
+            'low'    => __('Low', 'nebula-forge-addons-for-elementor'),
+        ];
+
+        return $labels[$priority] ?? $labels['medium'];
+    }
+
+    /**
+     * AI insight card on the detail screen.
+     */
+    private function render_insight(int $post_id): void
+    {
+        $extensions = Admin_Manager::get_enabled_extensions();
+        if (!in_array('ai_assistant', $extensions, true) || !Ai_Assistant::has_ai_client()) {
+            return;
+        }
+
+        $insight     = Ai_Assistant::get_insight($post_id);
+        $analyze_url = wp_nonce_url(
+            add_query_arg(['action' => 'nfa_ai_analyze', 'id' => $post_id], admin_url('admin-post.php')),
+            'nfa_ai_analyze_' . $post_id
+        );
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag set by our own redirect.
+        $flag = isset($_GET['nfa_ai']) ? sanitize_key(wp_unslash($_GET['nfa_ai'])) : '';
+        ?>
+        <div class="nf-submission-detail nfa-ai-insight" style="margin-top:18px;">
+            <h2 class="nf-card__title">
+                <span class="dashicons dashicons-format-chat"></span>
+                <?php esc_html_e('AI Insight', 'nebula-forge-addons-for-elementor'); ?>
+            </h2>
+            <?php if ($flag === 'failed') : ?>
+                <p class="nfa-ai-insight__error"><?php esc_html_e('The AI provider did not return an insight. Check that a provider is connected under Settings > Connectors and try again.', 'nebula-forge-addons-for-elementor'); ?></p>
+            <?php endif; ?>
+            <?php if ($insight) : ?>
+                <p>
+                    <span class="nfa-ai-chip nfa-ai-chip--<?php echo esc_attr($insight['priority']); ?>"><?php echo esc_html(self::priority_label($insight['priority'])); ?></span>
+                    <span class="nfa-ai-chip nfa-ai-chip--intent"><?php echo esc_html(ucfirst($insight['intent'])); ?></span>
+                </p>
+                <p class="nfa-ai-insight__summary"><?php echo esc_html($insight['summary']); ?></p>
+                <?php if (!empty($insight['suggested_reply'])) : ?>
+                    <h4><?php esc_html_e('Suggested reply', 'nebula-forge-addons-for-elementor'); ?></h4>
+                    <textarea class="large-text" rows="5" readonly onclick="this.select()"><?php echo esc_textarea($insight['suggested_reply']); ?></textarea>
+                    <p class="description"><?php esc_html_e('Review and personalise before sending.', 'nebula-forge-addons-for-elementor'); ?></p>
+                <?php endif; ?>
+                <p><a class="button" href="<?php echo esc_url($analyze_url); ?>"><?php esc_html_e('Analyze again', 'nebula-forge-addons-for-elementor'); ?></a></p>
+            <?php else : ?>
+                <p><?php esc_html_e('Get a one-line summary, the visitor\'s intent, a priority and a suggested reply.', 'nebula-forge-addons-for-elementor'); ?></p>
+                <p><a class="button button-primary" href="<?php echo esc_url($analyze_url); ?>"><?php esc_html_e('Analyze with AI', 'nebula-forge-addons-for-elementor'); ?></a></p>
+            <?php endif; ?>
         </div>
         <?php
     }

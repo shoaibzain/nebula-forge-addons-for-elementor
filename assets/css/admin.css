@@ -2851,3 +2851,17 @@
         flex-wrap: wrap;
     }
 }
+
+/* ── AI & MCP (1.1.0) ───────────────────────────────── */
+.nfa-ai-status { margin: 0 0 12px; padding: 0; list-style: none; }
+.nfa-ai-status li { padding: 10px 12px 10px 34px; margin: 0 0 8px; border-radius: 8px; background: #f6f7f9; position: relative; }
+.nfa-ai-status li::before { content: ""; position: absolute; left: 13px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; }
+.nfa-ai-status li.is-ok::before { background: #16a34a; }
+.nfa-ai-status li.is-warn::before { background: #f59e0b; }
+.nfa-ai-abilities { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.nfa-ai-chip { display: inline-block; padding: 2px 8px; margin-right: 6px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 18px; background: #eef2ff; color: #3730a3; }
+.nfa-ai-chip--high { background: #fee2e2; color: #b91c1c; }
+.nfa-ai-chip--medium { background: #fef3c7; color: #92400e; }
+.nfa-ai-chip--low { background: #f3f4f6; color: #4b5563; }
+.nfa-ai-insight__summary { font-size: 14px; }
+.nfa-ai-insight__error { color: #b91c1c; }

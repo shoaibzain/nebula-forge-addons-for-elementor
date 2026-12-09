@@ -24,6 +24,7 @@ final class Admin_Manager
     public const MENU_SLUG_FONTS = 'nebula-forge-addon-fonts';
     public const MENU_SLUG_CHANGELOG = 'nebula-forge-addon-changelog';
     public const MENU_SLUG_SUBMISSIONS = 'nebula-forge-addon-submissions';
+    public const MENU_SLUG_AI = 'nebula-forge-addon-ai';
 
     public const OPTION_ACTIVATION_REDIRECT = 'nebula_forge_addon_activation_redirect';
     public const OPTION_WIDGETS = 'nebula_forge_addon_widgets';
@@ -36,6 +37,7 @@ final class Admin_Manager
     private ?Changelog_Page $changelog_page = null;
     private ?Custom_Fonts_Page $fonts_page = null;
     private ?Submissions_Page $submissions_page = null;
+    private ?Ai_Page $ai_page = null;
 
     /**
      * Get singleton instance.
@@ -59,6 +61,7 @@ final class Admin_Manager
         $this->changelog_page = new Changelog_Page();
         $this->fonts_page = new Custom_Fonts_Page();
         $this->submissions_page = new Submissions_Page();
+        $this->ai_page = new Ai_Page();
     }
 
     /**
@@ -69,6 +72,8 @@ final class Admin_Manager
         add_action('admin_menu', [$this, 'register_menus']);
         add_action('admin_init', [$this, 'maybe_redirect_to_welcome']);
         add_action('admin_post_nfa_export_submissions', [Submissions_Page::class, 'export_csv']);
+        add_action('admin_init', [Ai_Page::class, 'register_settings']);
+        add_action('admin_post_nfa_ai_analyze', [Ai_Page::class, 'handle_analyze']);
         // Only invoke settings save handler when a settings POST is detected.
         add_action('admin_init', function () {
             $method = isset($_SERVER['REQUEST_METHOD']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'])) : '';
@@ -136,6 +141,15 @@ final class Admin_Manager
             'manage_options',
             self::MENU_SLUG_SUBMISSIONS,
             [$this->submissions_page, 'render']
+        );
+
+        add_submenu_page(
+            self::MENU_SLUG_WELCOME,
+            esc_html__('AI & MCP', 'nebula-forge-addons-for-elementor'),
+            esc_html__('AI & MCP', 'nebula-forge-addons-for-elementor'),
+            'manage_options',
+            self::MENU_SLUG_AI,
+            [$this->ai_page, 'render']
         );
 
         add_submenu_page(
@@ -235,7 +249,7 @@ final class Admin_Manager
 
         if ($saved === null || !is_array($saved)) {
             // All enabled by default.
-            return ['display_conditions', 'custom_fonts', 'tooltip', 'wrapper_link'];
+            return ['display_conditions', 'custom_fonts', 'tooltip', 'wrapper_link', 'ai_assistant', 'mcp_abilities'];
         }
 
         return $saved;
@@ -268,6 +282,16 @@ final class Admin_Manager
                 'label'       => __('Wrapper Link', 'nebula-forge-addons-for-elementor'),
                 'description' => __('Make any widget, column, section, or container fully clickable with a URL.', 'nebula-forge-addons-for-elementor'),
                 'icon'        => 'dashicons-admin-links',
+            ],
+            'ai_assistant' => [
+                'label'       => __('AI Assistant & Lead Insights', 'nebula-forge-addons-for-elementor'),
+                'description' => __('Powers the AI Chat Assistant widget and sorts form leads by priority with an AI summary. Uses the AI provider you connect in WordPress 7.0+.', 'nebula-forge-addons-for-elementor'),
+                'icon'        => 'dashicons-format-chat',
+            ],
+            'mcp_abilities' => [
+                'label'       => __('MCP Abilities', 'nebula-forge-addons-for-elementor'),
+                'description' => __('Lets AI tools such as Claude or ChatGPT read and triage your form leads through the WordPress MCP Adapter. Admins only.', 'nebula-forge-addons-for-elementor'),
+                'icon'        => 'dashicons-networking',
             ],
         ];
     }

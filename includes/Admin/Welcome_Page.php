@@ -160,29 +160,30 @@ final class Welcome_Page
             <div class="nf-card">
                 <h2 class="nf-card__title">
                     <span class="dashicons dashicons-megaphone"></span>
-                    <?php esc_html_e('What\'s New in 1.0.0', 'nebula-forge-addons-for-elementor'); ?>
+                    <?php esc_html_e('What\'s New in 1.1.0', 'nebula-forge-addons-for-elementor'); ?>
                 </h2>
-                <p><?php esc_html_e('A security and reliability release for the Advanced Form, plus CSV export. Existing widgets, settings and CSS classes are unchanged.', 'nebula-forge-addons-for-elementor'); ?></p>
+                <p><?php esc_html_e('AI features for your business, plus three new widgets. Existing widgets, settings and CSS classes are unchanged.', 'nebula-forge-addons-for-elementor'); ?></p>
+                <p><a class="button button-primary" href="<?php echo esc_url(admin_url('admin.php?page=' . Admin_Manager::MENU_SLUG_AI)); ?>"><?php esc_html_e('Set up AI & MCP', 'nebula-forge-addons-for-elementor'); ?></a></p>
                 <ul class="nf-status-list">
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('Security: form email settings are now read on the server, so the form cannot be abused to send spam.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('New: AI Chat Assistant widget answers visitor questions 24/7 from your own pages and business information.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('New: invisible honeypot anti-spam field on every Advanced Form.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('New: AI Lead Insights give every form submission a summary, priority and suggested reply.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('New: export form submissions to CSV from the Submissions screen.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('New: MCP abilities let Claude, ChatGPT or Cursor read and triage your leads (admins only).', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('Fixed: Advanced Form email notifications are delivered again.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('New widgets: Animated Headline, Marquee Ticker and Comparison Table.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('Tested with WordPress 7.2, PHP 8.3 and the latest Elementor.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('Bring your own AI: connect Anthropic, OpenAI or Google under Settings > Connectors (WordPress 7.0+). Nebula Forge stores no API keys.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                 </ul>
             </div>

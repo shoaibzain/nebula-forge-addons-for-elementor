@@ -174,6 +174,15 @@ final class Form_Handler
                 update_post_meta($post_id, '_nfa_form_ua', sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'] ?? '')));
                 update_post_meta($post_id, '_nfa_form_page', sanitize_url(wp_unslash($_POST['page_url'] ?? '')));
                 update_post_meta($post_id, '_nfa_form_status', 'unread');
+
+                /**
+                 * Fires after a form submission is stored.
+                 *
+                 * @since 1.1.0
+                 *
+                 * @param int $post_id Submission post ID.
+                 */
+                do_action('nfa_submission_saved', (int) $post_id);
             }
         }
 
