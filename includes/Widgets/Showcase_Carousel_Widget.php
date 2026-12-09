@@ -455,7 +455,7 @@ class Showcase_Carousel_Widget extends Widget_Base
         $this->add_control('arrow_color', [
             'label'     => esc_html__('Arrow Color', 'nebula-forge-addons-for-elementor'),
             'type'      => Controls_Manager::COLOR,
-            'default'   => '#ffffff',
+            'default'   => '#131313',
             'selectors' => [
                 '{{WRAPPER}} .nfa-showcase__arrow' => 'color: {{VALUE}};',
             ],

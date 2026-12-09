@@ -4,7 +4,7 @@ Tags: elementor, elementor addons, elementor widgets, contact form, pricing tabl
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: elementor
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -150,6 +150,10 @@ Use the Welcome screen checklist to build a quick demo page in Elementor. Start 
 16. Countdown Timer widget for launches and sales.
 
 == Changelog ==
+= 1.0.1 =
+* Fix: Showcase Carousel navigation arrows were invisible on light backgrounds (white icon on white). The default arrow color is now dark; custom colors you set are kept.
+* Verified in the Elementor editor with WordPress 7.2 and Elementor 4.4.
+
 = 1.0.0 =
 * Security: Advanced Form now loads email recipient, subject and actions from the saved widget settings on the server instead of trusting browser data (prevents the form endpoint from being abused to send email).
 * Security: Mail header-injection hardening for subject, from-name and reply-to.
@@ -319,6 +323,9 @@ Use the Welcome screen checklist to build a quick demo page in Elementor. Start 
 * Initial release with four widgets: Hero CTA, Feature List, Spotlight Card, Stats Grid.
 
 == Upgrade Notice ==
+= 1.0.1 =
+Fixes invisible Showcase Carousel arrows. Safe update.
+
 = 1.0.0 =
 Important security update for the Advanced Form widget plus CSV export and honeypot spam protection. All existing widgets, CSS classes and settings are unchanged — safe to update.
 
