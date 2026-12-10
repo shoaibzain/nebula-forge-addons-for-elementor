@@ -22,8 +22,8 @@ Build a hero section, pricing table, contact form, FAQ accordion, testimonial sl
 = New in 1.1: AI that works for your business =
 * **AI Chat Assistant widget.** A chat window or floating bubble that answers visitor questions 24/7 from your own pages and the business facts you provide: opening hours, prices, delivery areas, policies. It links to the right page and says so when it does not know, instead of making things up.
 * **AI Lead Insights.** Every new form submission gets a one-line summary, intent (sales, support, partnership, job, spam…), a priority and a ready-to-edit reply, so you answer the hottest leads first.
-* **MCP abilities for Claude, ChatGPT and Cursor.** Connect your site through the official WordPress MCP Adapter and ask your AI assistant "Which leads came in this week and which are urgent?". Admins only, nothing can be deleted.
-* **Bring your own AI.** Uses the AI provider you connect in WordPress 7.0+ under Settings > Connectors (Anthropic Claude, OpenAI or Google). Nebula Forge never stores API keys.
+* **MCP abilities for AI assistants.** Connect your site through the official WordPress MCP Adapter and ask your AI assistant "Which leads came in this week and which are urgent?". Admins only, nothing can be deleted.
+* **Bring your own AI.** Uses the AI provider you connect in WordPress 7.0+ under Settings > Connectors (any supported AI provider). Nebula Forge never stores API keys.
 * **Three more new widgets:** Animated Headline, Marquee Ticker and Comparison Table.
 
 = Why Nebula Forge? =
@@ -90,7 +90,7 @@ The AI features are optional and only run after a site administrator connects an
 * **AI Chat Assistant:** the visitor's question, the last few messages of the conversation, the business information entered under Nebula Forge > AI & MCP and short excerpts of matching published pages are sent each time a visitor sends a message.
 * **AI Lead Insights:** the fields of a new form submission are sent once, in the background, to create the summary and priority. Turn this off under Nebula Forge > AI & MCP.
 
-Data is handled under the terms and privacy policy of the provider you connect, for example Anthropic ([terms](https://www.anthropic.com/legal/commercial-terms), [privacy](https://www.anthropic.com/legal/privacy)), OpenAI ([terms](https://openai.com/policies/terms-of-use), [privacy](https://openai.com/policies/privacy-policy)) or Google ([terms](https://ai.google.dev/gemini-api/terms), [privacy](https://policies.google.com/privacy)). No data is sent when no provider is connected or when the AI Assistant extension is turned off. Mention the chat assistant in your own privacy policy.
+Data is handled under the terms and privacy policy of the provider you connect, shown on the Connectors screen. Please read that provider's terms and privacy policy before connecting it. No data is sent when no provider is connected or when the AI Assistant extension is turned off. Mention the chat assistant in your own privacy policy.
 
 = Great for =
 * Landing pages and product launches
@@ -119,7 +119,7 @@ The assistant is told to answer only from the information you enter and your pub
 = How much will the AI cost? =
 You pay your AI provider directly for what you use. Each visitor can send a limited number of messages per hour (20 by default, adjustable), which keeps costs predictable and stops abuse.
 
-= How do I connect Claude, ChatGPT or Cursor through MCP? =
+= How do I connect an AI assistant through MCP? =
 Install the official MCP Adapter plugin, create an Application Password for an administrator and add your site as an MCP server in your AI app. The five Nebula Forge abilities (list, get, analyze and mark submissions, list widgets) appear automatically. Every ability requires an administrator account.
 
 = Does this require Elementor Pro? =
@@ -186,7 +186,7 @@ Use the Welcome screen checklist to build a quick demo page in Elementor. Start 
 = 1.1.0 =
 * New: AI Chat Assistant widget — inline or floating chat that answers visitors from your pages and business information, with suggested questions, offline message and per-visitor rate limit.
 * New: AI Lead Insights — summary, intent, priority and a suggested reply for every form submission, shown in the Submissions list and detail view, with an "Analyze with AI" button.
-* New: MCP abilities (WordPress Abilities API) — list, read, analyze and mark form submissions, and list widgets, from Claude, ChatGPT or Cursor through the MCP Adapter. Administrators only.
+* New: MCP abilities (WordPress Abilities API) — list, read, analyze and mark form submissions, and list widgets, from your AI assistant through the MCP Adapter. Administrators only.
 * New: Animated Headline widget with typing, slide, fade, marker highlight and hand-drawn underline effects.
 * New: Marquee Ticker widget for announcement strips and logo walls.
 * New: Comparison Table widget with highlighted column, badge and button.

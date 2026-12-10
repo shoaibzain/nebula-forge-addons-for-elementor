@@ -100,7 +100,7 @@ final class Ai_Page
                             } elseif ($has_client) {
                                 printf(
                                     /* translators: %s: link to the Connectors screen */
-                                    esc_html__('Not connected yet. Add an API key for Anthropic (Claude), OpenAI or Google under %s.', 'nebula-forge-addons-for-elementor'),
+                                    esc_html__('Not connected yet. Connect an AI provider under %s.', 'nebula-forge-addons-for-elementor'),
                                     '<a href="' . esc_url($connectors) . '">' . esc_html__('Settings > Connectors', 'nebula-forge-addons-for-elementor') . '</a>'
                                 );
                             } else {
@@ -195,7 +195,7 @@ final class Ai_Page
                 <div class="nf-card">
                     <h3 class="nf-card__title">
                         <span class="dashicons dashicons-networking"></span>
-                        <?php esc_html_e('Connect Claude, ChatGPT or Cursor (MCP)', 'nebula-forge-addons-for-elementor'); ?>
+                        <?php esc_html_e('Connect your AI assistant (MCP)', 'nebula-forge-addons-for-elementor'); ?>
                     </h3>
                     <p><?php esc_html_e('With MCP, your AI assistant can answer questions like "Which leads came in this week and which are urgent?" straight from your site.', 'nebula-forge-addons-for-elementor'); ?></p>
                     <ol>

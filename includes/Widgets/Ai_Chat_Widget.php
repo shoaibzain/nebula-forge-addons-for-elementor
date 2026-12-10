@@ -48,7 +48,7 @@ class Ai_Chat_Widget extends Widget_Base
 
     public function get_keywords(): array
     {
-        return ['ai', 'chat', 'chatbot', 'assistant', 'support', 'faq', 'claude', 'gpt'];
+        return ['ai', 'chat', 'chatbot', 'assistant', 'support', 'faq'];
     }
 
     public function get_style_depends(): array

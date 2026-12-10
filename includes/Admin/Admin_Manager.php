@@ -290,7 +290,7 @@ final class Admin_Manager
             ],
             'mcp_abilities' => [
                 'label'       => __('MCP Abilities', 'nebula-forge-addons-for-elementor'),
-                'description' => __('Lets AI tools such as Claude or ChatGPT read and triage your form leads through the WordPress MCP Adapter. Admins only.', 'nebula-forge-addons-for-elementor'),
+                'description' => __('Lets your AI assistant read and triage your form leads through the WordPress MCP Adapter. Admins only.', 'nebula-forge-addons-for-elementor'),
                 'icon'        => 'dashicons-networking',
             ],
         ];

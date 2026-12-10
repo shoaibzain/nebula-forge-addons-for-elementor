@@ -5,7 +5,7 @@
  * Registers Nebula Forge abilities with the WordPress Abilities API
  * (WordPress 6.9+). Abilities are shown in the REST API and marked public for
  * MCP, so AI assistants connected through the WordPress MCP Adapter
- * (Claude, ChatGPT, Cursor and others) can read and triage form leads.
+ * can read and triage form leads.
  * Every ability requires the manage_options capability.
  *
  * @package NebulaForgeAddon

@@ -175,7 +175,7 @@ final class Welcome_Page
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('New: MCP abilities let Claude, ChatGPT or Cursor read and triage your leads (admins only).', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('New: MCP abilities let your AI assistant read and triage your leads (admins only).', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
@@ -183,7 +183,7 @@ final class Welcome_Page
                     </li>
                     <li>
                         <span class="nf-status-list__icon nf-status-list__icon--ok"><span class="dashicons dashicons-yes-alt"></span></span>
-                        <span class="nf-status-list__text"><?php esc_html_e('Bring your own AI: connect Anthropic, OpenAI or Google under Settings > Connectors (WordPress 7.0+). Nebula Forge stores no API keys.', 'nebula-forge-addons-for-elementor'); ?></span>
+                        <span class="nf-status-list__text"><?php esc_html_e('Bring your own AI: connect an AI provider under Settings > Connectors (WordPress 7.0+). Nebula Forge stores no API keys.', 'nebula-forge-addons-for-elementor'); ?></span>
                     </li>
                 </ul>
             </div>
